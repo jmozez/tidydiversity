@@ -1,5 +1,8 @@
 # tidydiversity (development version)
 
+* Installation instructions now recommend r-universe binaries (no Rtools or Xcode
+  needed on Windows or macOS), and there is a new Installation and
+  troubleshooting article.
 * New beta diversity tools from current methods literature:
   - `beta_lcbd()` and `beta_scbd()`: local and species contributions to
     beta diversity (Legendre and De Caceres 2013), with a permutation test
