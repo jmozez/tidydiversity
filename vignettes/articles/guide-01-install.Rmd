@@ -20,23 +20,26 @@ estimate. No previous R experience is needed.
 |---|---|---|
 | **R** (4.1 or newer) | The language that runs the analysis | <https://cran.r-project.org> |
 | **RStudio Desktop** | The program you type and run code in | <https://posit.co/download/rstudio-desktop/> |
-| **Build tools** | To build tidydiversity from source | See below |
 
-tidydiversity is installed from GitHub source, so your computer compiles it
-once, which needs:
-
-| Operating system | Install once |
-|---|---|
-| **Windows** | **Rtools** for your R version: <https://cran.r-project.org/bin/windows/Rtools/> |
-| **macOS** | In the Terminal app: `xcode-select --install` |
-| **Linux** | `sudo apt install build-essential` (Ubuntu, Debian) or `sudo dnf install gcc-c++` (Fedora) |
+tidydiversity is installed from r-universe as a ready-made binary, so you do
+not need Rtools (Windows) or Xcode (macOS). If R says it needs to compile,
+update R instead; see the
+[Installation and troubleshooting](https://tidydiversity.in4metrix.dev/articles/installation.html)
+article.
 
 ## Install tidydiversity
 
-Install tidydiversity, tidymapr and tidyvisor with the commands in the
-[Installation](https://tidydiversity.in4metrix.dev/#installation) section of
-the home page, typed in RStudio's **Console** (bottom left). This guide also
-uses vegan, ggplot2 and dplyr; install them with
+Type this in RStudio's **Console** (bottom left) to install tidydiversity and
+its companions tidymapr and tidyvisor as binaries:
+
+```r
+install.packages(
+  c("tidydiversity", "tidymapr", "tidyvisor"),
+  repos = c("https://jmozez.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+This guide also uses vegan, ggplot2 and dplyr; install them with
 `install.packages(c("vegan", "ggplot2", "dplyr"))`.
 
 Then check:
@@ -126,7 +129,7 @@ instead.
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Could not find tools necessary to compile` | Building from source without build tools | Install the build tools above and restart RStudio |
+| `Could not find tools necessary to compile` | R is building from source, usually because R is older than the binaries cover | Update R, then rerun the `install.packages()` command above (Rtools or Xcode are only needed for source builds) |
 | `Can't subset columns that don't exist` | Column name differs from `site`, `species` | Name them: `div_hill(data, site = plot, species = taxon)` |
 | `abundance must be numeric` | Counts stored as text (e.g. "12 ") | `data$n <- as.numeric(data$n)` |
 | Diversity is the same for q = 0, 1 and 2 | Each row is a species total but `abundance` was not given, so every species counts once | Add `abundance = n` |
