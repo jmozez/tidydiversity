@@ -228,11 +228,19 @@ trait_rlq <- function(data, site = site, species = species, abundance = NULL, tr
   }
   # ade4's randtest() re-evaluates the stored calls of the three analyses,
   # so fit and test them in one environment that holds the tables.
-  w <- new.env(parent = asNamespace("ade4"))
-  w$tab_l <- as.data.frame(y)
-  w$tab_r <- e
-  w$tab_q <- tr
-  w$nrepet <- permutations
+  # Bind the ade4 functions and the tables as local variables. The calls
+  # below are left without a package prefix on purpose: ade4 stores them and
+  # later reads the function name to decide the analysis type, and `ade4::dudi.coa(...)`
+  # would not be recognised.
+  dudi.coa <- ade4::dudi.coa # nolint: object_name_linter.
+  dudi.hillsmith <- ade4::dudi.hillsmith # nolint: object_name_linter.
+  rlq <- ade4::rlq
+  randtest <- ade4::randtest
+  tab_l <- as.data.frame(y)
+  tab_r <- e
+  tab_q <- tr
+  nrepet <- permutations
+  w <- new.env(parent = environment())
   local(
     {
       dudi_l <- dudi.coa(tab_l, scannf = FALSE)
