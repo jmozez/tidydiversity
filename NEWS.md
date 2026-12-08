@@ -1,5 +1,8 @@
 # tidydiversity (development version)
 
+* `trait_rlq()` no longer triggers the R CMD check NOTE about ade4 functions and
+  variables that are not visible to the checker.
+
 * Installation instructions now recommend r-universe binaries (no Rtools or Xcode
   needed on Windows or macOS), and there is a new Installation and
   troubleshooting article.
