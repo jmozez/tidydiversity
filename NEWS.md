@@ -297,7 +297,7 @@
   package, and the map figures have left its README and website.
 * Maps now use real, published records only. New `png_ants_sites` holds
   the published bait GPS of the 16 Mt Wilhelm ant transects (Mottl, Moses
-  and Klimes 2023, doi:10.5281/zenodo.8191946), and `geo_example_sites()`
+  and Klimes 2023, <https://doi.org/10.5281/zenodo.8191946>), and `geo_example_sites()`
   returns their band centroids instead of invented coordinates (the
   `"wanang"` option, which had no published coordinates, is removed). The
   README and the new "Maps (bonus)" section of the website Gallery show a
@@ -315,7 +315,7 @@
   **sf** / **terra** objects for optional use with tmap and leaflet
   (Suggests only; not hard Imports).
 * Tidy replacements for the Moses et al. (2021) Biotropica plotting stack
-  (doi:10.1111/btp.12914): `plot_partial()` (visreg-like partial effects),
+  (<https://doi.org/10.1111/btp.12914>): `plot_partial()` (visreg-like partial effects),
   `plot_surface()` (plotmo / visreg2d-like two-predictor contours), and
   `model_count()` (Poisson, quasi-Poisson, negative binomial, binomial,
   quasi-binomial) so callers never need visreg, plotmo or aods3.
