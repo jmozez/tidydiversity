@@ -40,13 +40,13 @@ repo:
     home: https://github.com/jmozez/tidydiversity/
     source: https://github.com/jmozez/tidydiversity/blob/main/
     issue: https://github.com/jmozez/tidydiversity/issues/
-    user: https://gitlab.com/
+    user: https://github.com/
   branch: main
 
 navbar:
   bg: dark
   structure:
-    left: [intro, install, userguide, tutorials, gallery, reference, news, ecosystem, memorial, search, github, gitlab]
+    left: [intro, install, userguide, tutorials, gallery, reference, news, ecosystem, memorial, search, github]
     right: []
   components:
     install:
@@ -91,10 +91,6 @@ navbar:
       icon: fa-github
       aria-label: Source code on GitHub
       href: https://github.com/jmozez/tidydiversity
-    gitlab:
-      icon: fa-gitlab
-      aria-label: Source code on GitLab
-      href: https://gitlab.com/jimmy.moses/tidydiversity
     intro:
       text: Get started
       href: articles/tidydiversity.html
