@@ -92,6 +92,18 @@ preferred).}
 (default \code{quadrat}, as added by \code{tidymapr::stems_quadrat()}, or
 \code{plot}).}
 }
+\value{
+All functions return tibbles. \code{stems_as_trees()}: the input with
+one row per tree (its main stem). \code{stems_abundance()}: the number of
+stems or trees \code{n} per group. \code{stems_basal_area()}: \code{basal_area}, its
+unit \code{basal_area_unit} and the number of stems \code{n_stem} per group.
+\code{stems_size_class()}: \code{n}, \code{basal_area} and \code{basal_area_unit} per size
+class and group. \code{stems_demography()}: the numbers of trees at the
+start (\code{N}), surviving (\code{S}), dead (\code{D}) and recruited (\code{R}), the
+annual \code{mortality_rate}, \code{recruitment_rate} and \code{growth_rate}, the
+census interval \code{time} and the minimum DBH, per group.
+\code{stems_as_community()}: long community data for \code{\link[=div_hill]{div_hill()}}.
+}
 \description{
 Tidyverse-style helpers for ForestGEO / CTFS plot inventories. They accept
 data frames with the usual columns (\code{plot}, \code{census}, \code{treeID}, \code{stemID},

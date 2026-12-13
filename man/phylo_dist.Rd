@@ -22,3 +22,10 @@ of 1 by default. Use them as \code{dist} in \code{\link[=trait_rao]{trait_rao()}
 diversity, or combine them with trait distances in
 \code{\link[=phylo_combine_dist]{phylo_combine_dist()}}.
 }
+\examples{
+\dontshow{if (requireNamespace("ape", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+set.seed(1)
+tree <- ape::rcoal(6)
+phylo_dist(tree)
+\dontshow{\}) # examplesIf}
+}

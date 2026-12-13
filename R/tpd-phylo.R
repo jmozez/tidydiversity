@@ -37,6 +37,20 @@
 #'   measuring functional diversity across scales based on TPD with R.
 #'   *Ecology*, 100, e02876. \doi{10.1002/ecy.2876}
 #' @export
+#' @examplesIf requireNamespace("TPD", quietly = TRUE)
+#' set.seed(1)
+#' # Two traits measured on 15 individuals of each of three species
+#' traits <- data.frame(
+#'   species = rep(c("a", "b", "c"), each = 15),
+#'   t1 = c(stats::rnorm(15, 0), stats::rnorm(15, 1), stats::rnorm(15, 2.5)),
+#'   t2 = c(stats::rnorm(15, 0), stats::rnorm(15, 2), stats::rnorm(15, 1))
+#' )
+#' comm <- data.frame(
+#'   site = c("s1", "s1", "s2", "s2", "s2", "s3", "s3"),
+#'   species = c("a", "b", "a", "b", "c", "b", "c"),
+#'   n = c(5, 1, 1, 1, 1, 2, 6)
+#' )
+#' trait_tpd(comm, traits, abundance = n, cols = c(t1, t2), n_divisions = 60)
 trait_tpd <- function(data,
                       traits,
                       site = site,
@@ -204,6 +218,16 @@ quiet_tpd <- function(expr) {
 #'   Pagel, M. (1999). Inferring the historical patterns of biological
 #'   evolution. *Nature*, 401, 877-884. \doi{10.1038/44766}
 #' @export
+#' @examplesIf requireNamespace("ape", quietly = TRUE)
+#' set.seed(2)
+#' tree <- ape::rcoal(30)
+#' # A trait that evolves along the tree, and one that does not
+#' traits <- data.frame(
+#'   species = tree$tip.label,
+#'   body_size = ape::rTraitCont(tree)[tree$tip.label],
+#'   noise = stats::rnorm(30)
+#' )
+#' phylo_signal(traits, tree, nsim = 99)
 phylo_signal <- function(traits,
                          tree,
                          species = species,
@@ -257,6 +281,10 @@ phylo_signal <- function(traits,
 #' @param scale Scale distances to a maximum of 1?
 #' @return A `dist` object labelled by tip labels.
 #' @export
+#' @examplesIf requireNamespace("ape", quietly = TRUE)
+#' set.seed(1)
+#' tree <- ape::rcoal(6)
+#' phylo_dist(tree)
 phylo_dist <- function(tree, scale = TRUE) {
   rlang::check_installed("ape", "for phylogenetic distances.")
   if (!inherits(tree, "phylo")) {
@@ -283,6 +311,13 @@ phylo_dist <- function(tree, scale = TRUE) {
 #'   assessing community assembly with trait and evolutionary distances.
 #'   *Ecology Letters*, 16, 1234-1244. \doi{10.1111/ele.12161}
 #' @export
+#' @examplesIf requireNamespace("ape", quietly = TRUE)
+#' set.seed(1)
+#' tree <- ape::rcoal(6)
+#' # A functional distance from one trait, labelled by the same species
+#' size <- stats::setNames(1:6, tree$tip.label)
+#' functional <- stats::dist(size)
+#' phylo_combine_dist(functional, phylo_dist(tree), weight = 0.5)
 phylo_combine_dist <- function(functional, phylogenetic, weight = 0.5) {
   if (!is.numeric(weight) || length(weight) != 1 || weight < 0 ||
         weight > 1) {

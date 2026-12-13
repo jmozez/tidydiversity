@@ -40,6 +40,19 @@ each trait, with Blomberg's K (Blomberg et al. 2003) or Pagel's lambda
 (Pagel 1999), using \code{\link[phytools:phylosig]{phytools::phylosig()}}. K = 1 and lambda = 1 match
 Brownian-motion evolution; values near 0 mean no phylogenetic signal.
 }
+\examples{
+\dontshow{if (requireNamespace("ape", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+set.seed(2)
+tree <- ape::rcoal(30)
+# A trait that evolves along the tree, and one that does not
+traits <- data.frame(
+  species = tree$tip.label,
+  body_size = ape::rTraitCont(tree)[tree$tip.label],
+  noise = stats::rnorm(30)
+)
+phylo_signal(traits, tree, nsim = 99)
+\dontshow{\}) # examplesIf}
+}
 \references{
 Blomberg, S. P., Garland, T. and Ives, A. R. (2003).
 Testing for phylogenetic signal in comparative data: behavioral traits

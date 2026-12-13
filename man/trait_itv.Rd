@@ -47,6 +47,20 @@ within species (intraspecific), following Leps et al. (2011). It
 compares the \emph{specific} average (CWM from site-specific species means)
 with the \emph{fixed} average (CWM from species means over all sites).
 }
+\examples{
+comm <- tibble::tibble(
+  site = rep(c("a", "b", "c"), each = 2),
+  species = rep(c("x", "y"), 3),
+  n = c(3, 1, 1, 1, 1, 3)
+)
+# Specific leaf area measured at each site
+traits <- tibble::tibble(
+  site = rep(c("a", "b", "c"), each = 2),
+  species = rep(c("x", "y"), 3),
+  sla = c(10, 20, 12, 22, 14, 24)
+)
+trait_itv(comm, traits, abundance = n, cols = sla)
+}
 \references{
 Leps, J. et al. (2011). Community trait response to
 environment: disentangling species turnover vs intraspecific trait
