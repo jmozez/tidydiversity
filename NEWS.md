@@ -1,4 +1,4 @@
-# tidydiversity (development version)
+# tidydiversity 0.4.0
 
 * `trait_rlq()` no longer triggers the R CMD check NOTE about ade4 functions and
   variables that are not visible to the checker.
