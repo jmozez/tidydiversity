@@ -729,14 +729,14 @@ Welch-type PERMANOVA (W\*d), robust to unequal dispersion: the
 If you use tidydiversity in published work, please cite it. In R, `citation("tidydiversity")`
 prints the reference:
 
-> Moses, J. (2026). tidydiversity: Taxonomic, Phylogenetic and Functional Diversity with Tidy Hill Numbers. R package version 0.2.0. Zenodo. https://doi.org/10.5281/zenodo.24182679
+> Moses, J. (2026). tidydiversity: Taxonomic, Phylogenetic and Functional Diversity with Tidy Hill Numbers. R package version 0.3.0. Zenodo. https://doi.org/10.5281/zenodo.24182679
 
 ```bibtex
 @Manual{tidydiversity,
   title = {tidydiversity: Taxonomic, Phylogenetic and Functional Diversity with Tidy Hill Numbers},
   author = {Jimmy Moses},
   year = {2026},
-  note = {R package version 0.1.0},
+  note = {R package version 0.3.0},
   doi = {10.5281/zenodo.24182679},
   url = {https://github.com/jmozez/tidydiversity},
 }
