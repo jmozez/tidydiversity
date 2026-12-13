@@ -67,6 +67,23 @@ functional redundancy (\code{\link[TPD:redundancy]{TPD::redundancy()}}) per site
 \code{trait_tpd_dissim()} returns pairwise functional dissimilarity between
 sites, split into shared and non-shared parts (\code{\link[TPD:dissim]{TPD::dissim()}}).
 }
+\examples{
+\dontshow{if (requireNamespace("TPD", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+set.seed(1)
+# Two traits measured on 15 individuals of each of three species
+traits <- data.frame(
+  species = rep(c("a", "b", "c"), each = 15),
+  t1 = c(stats::rnorm(15, 0), stats::rnorm(15, 1), stats::rnorm(15, 2.5)),
+  t2 = c(stats::rnorm(15, 0), stats::rnorm(15, 2), stats::rnorm(15, 1))
+)
+comm <- data.frame(
+  site = c("s1", "s1", "s2", "s2", "s2", "s3", "s3"),
+  species = c("a", "b", "a", "b", "c", "b", "c"),
+  n = c(5, 1, 1, 1, 1, 2, 6)
+)
+trait_tpd(comm, traits, abundance = n, cols = c(t1, t2), n_divisions = 60)
+\dontshow{\}) # examplesIf}
+}
 \references{
 Carmona, C. P. et al. (2016). Traits without borders:
 integrating functional diversity across scales. \emph{Trends in Ecology &

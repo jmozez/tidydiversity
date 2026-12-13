@@ -38,6 +38,16 @@
 #'   forest plots in a global network. *Forest Ecology and Management*.
 #'   ForestGEO (Smithsonian Tropical Research Institute). Analysis conventions also follow
 #'   the fgeo.analyze package (rOpenSci / ForestGEO).
+#' @return All functions return tibbles. `stems_as_trees()`: the input with
+#'   one row per tree (its main stem). `stems_abundance()`: the number of
+#'   stems or trees `n` per group. `stems_basal_area()`: `basal_area`, its
+#'   unit `basal_area_unit` and the number of stems `n_stem` per group.
+#'   `stems_size_class()`: `n`, `basal_area` and `basal_area_unit` per size
+#'   class and group. `stems_demography()`: the numbers of trees at the
+#'   start (`N`), surviving (`S`), dead (`D`) and recruited (`R`), the
+#'   annual `mortality_rate`, `recruitment_rate` and `growth_rate`, the
+#'   census interval `time` and the minimum DBH, per group.
+#'   `stems_as_community()`: long community data for [div_hill()].
 #' @name stems
 #' @examples
 #' # The column layout of a ForestGEO stem table (illustrative rows; use

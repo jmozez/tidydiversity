@@ -35,6 +35,17 @@ such as plants and insects. The \emph{predictive} form explains one community
 (\code{response}) from the other (\code{predictor}); the \emph{symmetric} form finds
 the axes the two share.
 }
+\examples{
+\dontshow{if (requireNamespace("cocorresp", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+# Split the dune meadow species into two "communities" sampled at the
+# same sites, and explain one from the other
+d <- community_long(dune_species, cols = -site)
+first <- unique(d$species)[1:15]
+ord_coca(d[d$species \%in\% first, ], d[!d$species \%in\% first, ],
+  abundance = abundance, method = "predictive", axes = 2
+)
+\dontshow{\}) # examplesIf}
+}
 \references{
 ter Braak, C. J. F. and Schaffers, A. P. (2004).
 Co-correspondence analysis: a new ordination method to relate two
