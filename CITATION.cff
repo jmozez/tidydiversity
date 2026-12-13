@@ -16,12 +16,15 @@ identifiers:
     value: "10.5281/zenodo.24182679"
     description: "All versions (concept DOI)"
   - type: doi
+    value: "10.5281/zenodo.25144853"
+    description: "Version 0.4.0"
+  - type: doi
     value: "10.5281/zenodo.24182680"
     description: "Version 0.2.0"
   - type: doi
     value: "10.5281/zenodo.24046912"
     description: "Version 0.1.0 (earlier separate record)"
-date-released: "2026-11-16"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/jmozez/tidydiversity"
 url: "https://tidydiversity.in4metrix.dev"
