@@ -302,6 +302,14 @@ print.td_rlq <- function(x, ...) {
 #'   Co-correspondence analysis: a new ordination method to relate two
 #'   community compositions. *Ecology*, 85, 834-846. \doi{10.1890/03-0021}
 #' @export
+#' @examplesIf requireNamespace("cocorresp", quietly = TRUE)
+#' # Split the dune meadow species into two "communities" sampled at the
+#' # same sites, and explain one from the other
+#' d <- community_long(dune_species, cols = -site)
+#' first <- unique(d$species)[1:15]
+#' ord_coca(d[d$species %in% first, ], d[!d$species %in% first, ],
+#'   abundance = abundance, method = "predictive", axes = 2
+#' )
 ord_coca <- function(response, predictor, site = site, species = species, abundance = NULL,
                      method = c("predictive", "symmetric"), axes = 2) {
   rlang::check_installed("cocorresp", "for co-correspondence analysis.")

@@ -523,6 +523,19 @@ fdis <- function(y, dm) {
 #'   variability effects. *Ecography*, 34, 856-863.
 #'   \doi{10.1111/j.1600-0587.2010.06904.x}
 #' @export
+#' @examples
+#' comm <- tibble::tibble(
+#'   site = rep(c("a", "b", "c"), each = 2),
+#'   species = rep(c("x", "y"), 3),
+#'   n = c(3, 1, 1, 1, 1, 3)
+#' )
+#' # Specific leaf area measured at each site
+#' traits <- tibble::tibble(
+#'   site = rep(c("a", "b", "c"), each = 2),
+#'   species = rep(c("x", "y"), 3),
+#'   sla = c(10, 20, 12, 22, 14, 24)
+#' )
+#' trait_itv(comm, traits, abundance = n, cols = sla)
 trait_itv <- function(data,
                       traits,
                       site = site,

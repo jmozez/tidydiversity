@@ -1,6 +1,6 @@
 ## Submission
 
-This is the first submission of tidydiversity (version 0.1.0).
+This is the first submission of tidydiversity (version 0.3.0).
 
 The package computes taxonomic, phylogenetic and functional diversity as
 Hill numbers from long-format community data, with rarefaction and
@@ -15,7 +15,7 @@ associated paper, and it is included with the permission of its authors
 (O. Mottl, J. Moses and P. Klimes). The other datasets are released under
 CC0 1.0 or CC BY 4.0, as documented in each help page.
 
-A Zenodo archive of this version is at <https://doi.org/10.5281/zenodo.24046912>.
+The Zenodo archive of all versions is at <https://doi.org/10.5281/zenodo.24182679>.
 
 ## R CMD check results
 
@@ -30,8 +30,15 @@ A Zenodo archive of this version is at <https://doi.org/10.5281/zenodo.24046912>
 
 ## Test environments
 
-* Ubuntu 24.04, R 4.3.3, R CMD check --as-cran (local)
-* Ubuntu (GitHub Actions, R release), R CMD check
+* GitHub Actions: Windows (R release), macOS (R release), and Ubuntu
+  24.04 (R devel, release and oldrel-1), `R CMD check --as-cran`
+* Ubuntu 24.04, R 4.3.3 (local), `R CMD check --as-cran`
+
+## Dependency submitted first
+
+tidydiversity imports tidyvisor, a statistical-advice package by the same
+author. tidyvisor is submitted to CRAN first, and this package will be
+submitted once it is accepted.
 
 ## Downstream dependencies
 

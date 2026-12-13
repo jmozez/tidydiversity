@@ -172,7 +172,8 @@ test_that("every ordination plot type draws", {
   expect_s3_class(ggplot2::autoplot(o, type = "response", axis = 1, layout = "overlay"), "ggplot")
   expect_s3_class(ggplot2::autoplot(o, type = "scree"), "ggplot")
   expect_s3_class(ggplot2::autoplot(o, type = "tvalue", variable = "elevation"), "ggplot")
-  n <- ord_fit(d, abundance = abundance, method = "nmds", seed = 1)
+  # vegan warns that the stress of NMDS on this small table is near zero
+  n <- suppressWarnings(ord_fit(d, abundance = abundance, method = "nmds", seed = 1))
   expect_s3_class(ggplot2::autoplot(n, type = "shepard"), "ggplot")
   expect_error(ggplot2::autoplot(n, type = "scree"), "eigenvalues")
   expect_error(ggplot2::autoplot(o, type = "shepard"), "NMDS")
