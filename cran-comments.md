@@ -1,6 +1,6 @@
 ## Submission
 
-This is the first submission of tidydiversity (version 0.3.0).
+This is the first submission of tidydiversity (version 0.4.0).
 
 The package computes taxonomic, phylogenetic and functional diversity as
 Hill numbers from long-format community data, with rarefaction and
