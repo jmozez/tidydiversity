@@ -20,7 +20,7 @@
 #' @param widths,heights Relative panel sizes.
 #' @return A patchwork object.
 #' @seealso [plot_save()]
-#' @examplesIf rlang::is_installed(c("ggplot2", "patchwork"))
+#' @examplesIf rlang::is_installed("ggplot2") && rlang::is_installed("patchwork", version = "1.3.0")
 #' r0 <- div_rarefy(png_ants, q = 0, .by = season, knots = 20)
 #' r2 <- div_rarefy(png_ants, q = 2, .by = season, knots = 20)
 #' plot_panel(ggplot2::autoplot(r0), ggplot2::autoplot(r2), ncol = 2)
