@@ -204,6 +204,9 @@ test_that("principal response curves match vegan and draw", {
   ref <- summary(p$fit)$coefficients
   got <- p$curves[p$curves$treatment == "removal", ]
   expect_equal(unname(got$coefficient), unname(ref["removal", ]))
+  skip_if_not_installed("ggplot2")
+  skip_if_not_installed("patchwork")
+  skip_if_not_installed("ggrepel")
   expect_s3_class(ggplot2::autoplot(p), "patchwork")
 })
 
